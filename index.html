@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine 💘</title>
+
+<style>
+body {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  font-family: Arial;
+  color: white;
+  padding-top: 100px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+  position: relative;
+}
+
+#yes {
+  background-color: #ff4b5c;
+  color: white;
+}
+
+#no {
+  background-color: white;
+  color: #ff4b5c;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4b5c;
+  font-size: 24px;
+  animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+  0% { top: -50px; }
+  100% { top: 100vh; }
+}
+
+#giftButton {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ff4b5c;
+  color: white;
+  padding: 15px 30px;
+  font-size: 22px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: none; /* مخفي أولاً */
+}
+</style>
+</head>
+
+<body>
+<h1>Will you be my Valentine? 💖</h1>
+<p>ابي اكون معك في كل السنين واصنع ذكريات تلازمني الى شيخوختي❤️ (ولاتحاولين تضغطين على لا) </p>
+
+<button id="yes">Yes 💘</button>
+<button id="no" onmouseover="moveNo()">No 😢</button>
+
+<button id="giftButton" onclick="openGift()">اهداء يدل دربه 😘</button>
+
+<script>
+const yesButton = document.getElementById("yes");
+const giftButton = document.getElementById("giftButton");
+
+yesButton.addEventListener("click", () => {
+  // تحديث النصوص
+  document.querySelector("h1").innerText = "ماتدرين قد ايش انا سعيد بموافقتك وبوجودك معي الله يخليك لي يارب ويديم علينا المناسبات ولا يحرمني من سعادة وجودك وصووووفتي";
+  document.querySelector("p").innerText = "انتي حب حياتي وفلنتايني للابدد❤️";
+
+  // اظهار زر الاهداء
+  giftButton.style.display = "block";
+
+  // إضافة قلوب تساقط لمرة واحدة
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+      heart.remove();
+    }, 2000);
+  }
+
+  // تشغيل الأغنية الأساسية
+  let audio = document.createElement('iframe');
+  audio.width = "0";
+  audio.height = "0";
+  audio.src = "https://www.youtube.com/embed/MO0bofeoJMk?autoplay=1&loop=1";
+  audio.allow = "autoplay";
+  audio.style.display = "none";
+  document.body.appendChild(audio);
+});
+
+function openGift() {
+  window.open("https://youtu.be/FnSUYLTsFvY?si=5oZTB2r7_Z90uZgY", "_blank");
+}
+
+function moveNo() {
+  var noButton = document.getElementById("no");
+  var x = Math.random() * (window.innerWidth - 150);
+  var y = Math.random() * (window.innerHeight - 150);
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
